@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Painel · Galerias</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f6f4f0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="pagina-admin">
+
+  <!-- Login -->
+  <div id="login" class="login" hidden>
+    <form class="login-cartao" id="form-login">
+      <div class="login-marca" data-marca></div>
+      <p class="login-sub">Painel de galerias</p>
+      <input type="password" id="senha" placeholder="Senha" autocomplete="current-password" required>
+      <button class="btn btn-escuro btn-bloco" type="submit" id="btn-entrar">Entrar</button>
+      <p class="form-erro" id="login-erro"></p>
+    </form>
+  </div>
+
+  <!-- Painel -->
+  <div id="painel" hidden>
+    <header class="admin-topo">
+      <div class="admin-id">
+        <div class="admin-marca" data-marca></div>
+        <span class="admin-sub">Galerias de clientes</span>
+      </div>
+      <div class="admin-topo-acoes">
+        <button class="btn btn-escuro" id="btn-nova">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Nova galeria</span>
+        </button>
+        <button class="btn btn-texto" id="btn-sair">Sair</button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <div class="admin-ferramentas">
+        <input type="search" id="busca" placeholder="Buscar por cliente ou trabalho…">
+        <span id="resumo" class="resumo"></span>
+      </div>
+      <div id="lista" class="lista"></div>
+      <div id="vazio" class="vazio" hidden>
+        <h2>Nenhuma galeria ainda</h2>
+        <p>Suba as fotos editadas numa pasta do Google Drive e clique em <strong>Nova galeria</strong>.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Formulário: nova / editar galeria -->
+  <div class="modal" id="modal-form" hidden>
+    <form class="modal-caixa" id="form-galeria" novalidate>
+      <h2 id="form-titulo">Nova galeria</h2>
+
+      <label>Nome do cliente *
+        <input name="cliente" required placeholder="Ex.: Marina & Rafael" autocomplete="off">
+      </label>
+      <label>Tipo de trabalho
+        <input name="titulo" placeholder="Ex.: Ensaio gestante, Casamento, 15 anos" autocomplete="off">
+      </label>
+      <label>Data do trabalho
+        <input type="date" name="data">
+      </label>
+      <label>Link da pasta no Google Drive *
+        <input name="pasta" required placeholder="https://drive.google.com/drive/folders/…" autocomplete="off">
+        <small>Abra a pasta no Drive e copie o endereço da barra do navegador (ou Compartilhar → Copiar link).
+          A pasta fica como “qualquer pessoa com o link pode ver”, igual a hoje.</small>
+      </label>
+      <label>Mensagem para o cliente <span class="opcional">(opcional)</span>
+        <textarea name="mensagem" rows="3" placeholder="Aparece logo abaixo da capa da galeria"></textarea>
+      </label>
+
+      <p class="form-erro" id="form-erro"></p>
+      <div class="modal-acoes">
+        <button type="button" class="btn btn-texto" data-fechar>Cancelar</button>
+        <button type="submit" class="btn btn-escuro" id="form-salvar">Criar galeria</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Link pronto para enviar -->
+  <div class="modal" id="modal-link" hidden>
+    <div class="modal-caixa">
+      <h2 id="link-titulo">Galeria pronta!</h2>
+      <p class="modal-texto" id="link-desc"></p>
+      <div class="link-caixa">
+        <input id="link-input" readonly>
+        <button class="btn" id="link-copiar" type="button">Copiar</button>
+      </div>
+      <div class="modal-acoes modal-acoes-coluna">
+        <a class="btn btn-whats btn-bloco" id="link-whats" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7L4 20z"/></svg>
+          Enviar pelo WhatsApp
+        </a>
+        <a class="btn btn-contorno-escuro btn-bloco" id="link-abrir" target="_blank" rel="noopener">Ver como o cliente vê</a>
+        <button class="btn btn-texto" type="button" data-fechar>Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Escolher capa -->
+  <div class="modal" id="modal-capa" hidden>
+    <div class="modal-caixa modal-larga">
+      <h2>Escolher foto de capa</h2>
+      <p class="modal-texto">Toque na foto que deve aparecer em destaque no topo da galeria.</p>
+      <div class="capa-grade" id="capa-grade"></div>
+      <div class="modal-acoes">
+        <button class="btn btn-texto" type="button" data-fechar>Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

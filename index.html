@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Galeria de fotos</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#14120f">
+
+  <!-- Prévia do link no WhatsApp (o WhatsApp não lê JavaScript, então é a mesma para todas as galerias).
+       Para ter uma imagem na prévia, coloque um arquivo "preview.jpg" na pasta do site e troque o endereço abaixo. -->
+  <meta property="og:title" content="Suas fotos estão prontas">
+  <meta property="og:description" content="Acesse sua galeria para ver e baixar as fotos.">
+  <meta property="og:type" content="website">
+  <!-- <meta property="og:image" content="https://SEU-USUARIO.github.io/galeria/preview.jpg"> -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="pagina-galeria">
+
+  <!-- Carregando -->
+  <div id="carregando" class="carregando">
+    <div class="carregando-marca" data-marca></div>
+    <div class="spinner" aria-label="Carregando"></div>
+  </div>
+
+  <!-- Erro -->
+  <div id="erro" class="estado-erro" hidden>
+    <div class="estado-erro-marca" data-marca></div>
+    <h1>Ops…</h1>
+    <p id="erro-texto"></p>
+    <a id="erro-contato" class="btn btn-escuro" target="_blank" rel="noopener" hidden>Falar com o fotógrafo</a>
+  </div>
+
+  <!-- Barra superior (aparece ao rolar) -->
+  <header class="barra" id="barra" hidden>
+    <div class="barra-marca" data-marca></div>
+    <div class="barra-titulo" id="barra-titulo"></div>
+    <a class="btn btn-pequeno btn-escuro" id="barra-baixar" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+      <span>Baixar todas</span>
+    </a>
+  </header>
+
+  <!-- Capa -->
+  <section class="capa" id="capa" hidden>
+    <img class="capa-img" id="capa-img" alt="">
+    <div class="capa-sombra"></div>
+    <div class="capa-marca" data-marca></div>
+    <div class="capa-conteudo">
+      <h1 class="capa-titulo" id="capa-cliente"></h1>
+      <p class="capa-sub" id="capa-sub"></p>
+      <div class="capa-acoes">
+        <a href="#fotos" class="btn btn-claro">Ver fotos</a>
+        <a class="btn btn-contorno" id="capa-baixar" target="_blank" rel="noopener">Baixar todas</a>
+      </div>
+    </div>
+    <a href="#fotos" class="capa-seta" aria-label="Ver fotos">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </a>
+  </section>
+
+  <!-- Mensagem do fotógrafo -->
+  <section class="mensagem" id="mensagem" hidden>
+    <p id="mensagem-texto"></p>
+    <span class="mensagem-assinatura" id="mensagem-assinatura"></span>
+  </section>
+
+  <!-- Fotos -->
+  <main id="fotos" class="fotos" hidden>
+    <div class="fotos-info">
+      <span id="contagem"></span>
+      <span class="dica">Toque numa foto para ampliar e baixar</span>
+    </div>
+    <div class="grade" id="grade"></div>
+  </main>
+
+  <footer class="rodape" id="rodape" hidden>
+    <div class="rodape-marca" data-marca></div>
+    <div class="rodape-assinatura" id="rodape-assinatura"></div>
+    <div class="rodape-links" id="rodape-links"></div>
+  </footer>
+
+  <!-- Visualizador em tela cheia -->
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lb-topo">
+      <span class="lb-contador" id="lb-contador"></span>
+      <div class="lb-acoes">
+        <a class="lb-btn" id="lb-baixar" target="_blank" rel="noopener" title="Baixar esta foto">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+          <span class="lb-btn-texto">Baixar</span>
+        </a>
+        <button class="lb-btn" id="lb-fechar" title="Fechar (Esc)" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <button class="lb-nav lb-ant" id="lb-ant" aria-label="Foto anterior">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+    </button>
+    <div class="lb-palco" id="lb-palco"><img id="lb-img" alt=""></div>
+    <button class="lb-nav lb-prox" id="lb-prox" aria-label="Próxima foto">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="galeria.js"></script>
+</body>
+</html>
